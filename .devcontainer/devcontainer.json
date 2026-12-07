@@ -14,10 +14,6 @@
 		"ghcr.io/devcontainers/features/conda:1": {},
 		"ghcr.io/wxw-matt/devcontainer-features/apt:latest": {
 			"packages": "vim"
-        },
-		"ghcr.io/wxw-matt/devcontainer-features/command_runner:latest": {
-			"command1": "conda create -n rapid -c bioconda -c conda-forge perl-bioperl seqtk python=3.13 pyfastaq -y",
-			"command2": "/opt/conda/envs/rapid/bin/pip3 install click ruff 'git+https://github.com/sanger-tol/agp-tpf-utils'"
 		}
 	},
 
@@ -33,6 +29,14 @@
 		}
 	},
 
-	"postCreateCommand": "tar xzf ../../rapid-curation-main.tar.gz && mv rapid-curation-main-test_data/test_data ./ && rm -rf rapid-curation-main-test_data && gunzip test_data/*.gz",
-	"postAttachCommand": "conda init && source ~/.bashrc && conda activate rapid && bash welcome.sh"
+	"postCreateCommand": {
+		"conda_setup": "/opt/conda/bin/conda create -n rapid -c bioconda -c conda-forge perl-bioperl seqtk python=3.13 pyfastaq -y",
+		"data_download": "curl -L 'https://gitlab.com/wtsi-grit/rapid-curation/-/archive/main/rapid-curation-main.tar.gz?path=test_data' | tar xzf -",
+		"data_setup": "mv rapid-curation-main-test_data/test_data ./ && rm -rf rapid-curation-main-test_data && gunzip test_data/*.gz"
+	},
+
+	"postAttachCommand": {
+		"pip_setup": "/opt/conda/envs/rapid/bin/pip3 install click ruff 'git+https://github.com/sanger-tol/agp-tpf-utils'",
+		"conda_init": "conda init && source ~/.bashrc && conda activate rapid && bash welcome.sh"
+	}
 }
