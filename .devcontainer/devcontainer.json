@@ -3,6 +3,9 @@
 {
 	"name": "Existing Dockerfile",
 	"image": "ghcr.io/thebgacademy/manual_curation_2024:sha-7e792a73bb67469d15a61162e934d06e08321e6d",
+	"description": "The BGA devcontainer for the session Manual Curation run in 2024. The container contains the tools needed for manually curating genomic assemblies.",
+	"documentationURL": "https://github.com/thebgacademy/manual-curation",
+	"publisher": "TheBGAcademy",
 	"features": {
 		"ghcr.io/devcontainers/features/desktop-lite:1": {
 			"version": "latest",
@@ -29,14 +32,36 @@
 		}
 	},
 
+	// Lifecycle commands run in the following order
+
+	// initializeCommand runs on the HOST before the container is built or started, every time.
+	// Use it for host-side checks, such as confirming Docker is running or creating a folder for a bind mount.
+	"initializeCommand": "docker info > /dev/null",
+
+	// onCreateCommand runs once inside the container when it is first created.
+	// Used for system setup that doesn't need project files, such as installing apt packages.
+	// "onCreateCommand": "apt-get update && apt-get install -y --no-install-recommends make",
+
+	// updateContentCommand runs after onCreateCommand, and again when the workspace contents change (for example in a prebuild).
+	// Use it for dependencies defined in project files, such as installing from a requirements file.
+	// "updateContentCommand": "pip install -r requirements.txt",
+
+	// postCreateCommand runs once, after the steps above, when the container is first created.
+	// Use it for one-off setup such as creating environments and downloading data.
 	"postCreateCommand": {
-		"conda_setup": "/opt/conda/bin/conda create -n rapid -c bioconda -c conda-forge perl-bioperl seqtk python=3.13 pyfastaq -y",
+		"conda_setup": "/opt/conda/bin/conda create -n rapid -c bioconda -c conda-forge perl-bioperl seqtk python=3.13 pyfastaq -y && /opt/conda/envs/rapid/bin/pip3 install click ruff 'git+https://github.com/sanger-tol/agp-tpf-utils'",
 		"data_download": "curl -L 'https://gitlab.com/wtsi-grit/rapid-curation/-/archive/main/rapid-curation-main.tar.gz?path=test_data' | tar xzf -",
 		"data_setup": "mv rapid-curation-main-test_data/test_data ./ && rm -rf rapid-curation-main-test_data && gunzip test_data/*.gz"
 	},
 
+	// postStartCommand runs every time the container starts, including restarts, before the editor attaches.
+	// Use it for services that must be running each time, such as a local database.
+	// "postStartCommand": "echo 'Container started'",
+
+	// postAttachCommand runs every time an editor attaches to the container.
+	// Use it for per-session tasks, such as activating an environment or printing a welcome message.
 	"postAttachCommand": {
-		"pip_setup": "/opt/conda/envs/rapid/bin/pip3 install click ruff 'git+https://github.com/sanger-tol/agp-tpf-utils'",
 		"conda_init": "conda init && source ~/.bashrc && conda activate rapid && bash welcome.sh"
 	}
 }
+
