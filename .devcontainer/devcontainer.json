@@ -2,7 +2,7 @@
 // README at: https://github.com/devcontainers/templates/tree/main/src/docker-existing-dockerfile
 {
 	"name": "Existing Dockerfile",
-	"image": "ghcr.io/thebgacademy/manual_curation_2024:sha-7e792a73bb67469d15a61162e934d06e08321e6d",
+	"image": "ghcr.io/thebgacademy/manual_curation_2024:sha-2e44892cb34492e9cb1afebdd086eaa09d88cad3",
 	"description": "The BGA devcontainer for the session Manual Curation run in 2024. The container contains the tools needed for manually curating genomic assemblies.",
 	"documentationURL": "https://github.com/thebgacademy/manual-curation",
 	"publisher": "TheBGAcademy",
@@ -36,32 +36,34 @@
 
 	// initializeCommand runs on the HOST before the container is built or started, every time.
 	// Use it for host-side checks, such as confirming Docker is running or creating a folder for a bind mount.
-	"initializeCommand": "docker info > /dev/null",
+	"initializeCommand": "echo 'InitCommand' && docker info > /dev/null",
 
 	// onCreateCommand runs once inside the container when it is first created.
 	// Used for system setup that doesn't need project files, such as installing apt packages.
 	// "onCreateCommand": "apt-get update && apt-get install -y --no-install-recommends make",
+	"onCreateCommand": "echo 'OnCreateCommand run'",
 
 	// updateContentCommand runs after onCreateCommand, and again when the workspace contents change (for example in a prebuild).
 	// Use it for dependencies defined in project files, such as installing from a requirements file.
 	// "updateContentCommand": "pip install -r requirements.txt",
+	"updateContentCommand": "echo 'UpdateContentCommand run'",
 
 	// postCreateCommand runs once, after the steps above, when the container is first created.
 	// Use it for one-off setup such as creating environments and downloading data.
 	"postCreateCommand": {
+		"check": "echo 'PostCreateCommand run'",
 		"conda_setup": "/opt/conda/bin/conda create -n rapid -c bioconda -c conda-forge perl-bioperl seqtk python=3.13 pyfastaq -y && /opt/conda/envs/rapid/bin/pip3 install click ruff 'git+https://github.com/sanger-tol/agp-tpf-utils'",
-		"data_download": "curl -L 'https://gitlab.com/wtsi-grit/rapid-curation/-/archive/main/rapid-curation-main.tar.gz?path=test_data' | tar xzf -",
-		"data_setup": "mv rapid-curation-main-test_data/test_data ./ && rm -rf rapid-curation-main-test_data && gunzip test_data/*.gz"
+		"data_download": "curl -L 'https://gitlab.com/wtsi-grit/rapid-curation/-/archive/main/rapid-curation-main.tar.gz?path=test_data' | tar xzf - && mv rapid-curation-main-test_data/test_data ./ && rm -rf rapid-curation-main-test_data && gunzip test_data/*.gz"
 	},
 
 	// postStartCommand runs every time the container starts, including restarts, before the editor attaches.
 	// Use it for services that must be running each time, such as a local database.
-	// "postStartCommand": "echo 'Container started'",
+	"postStartCommand": "echo 'PostStartCommand run'",
 
 	// postAttachCommand runs every time an editor attaches to the container.
 	// Use it for per-session tasks, such as activating an environment or printing a welcome message.
 	"postAttachCommand": {
-		"conda_init": "conda init && source ~/.bashrc && conda activate rapid && bash welcome.sh"
+		"conda_init": "echo 'PostAttachCommand run' && conda init && source ~/.bashrc && conda activate rapid && bash welcome.sh"
 	}
 }
 
