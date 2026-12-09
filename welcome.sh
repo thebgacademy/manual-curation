@@ -22,7 +22,8 @@ cat << EOF
       Takes the AGP file output by PretextView and the input assembly (usually FASTA), 
       and produces an output assembly in FASTA and AGP formats.
  
- Run PretextView it self with:              "./PretextView &"
+ Run PretextView it self with:              "../../PretextView &"
+ Make sure to then open the browser through the port panel!
 
  Access the Desktop via the ports tab! If it requests a password, it is "password".
 
