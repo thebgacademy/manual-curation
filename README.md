@@ -6,6 +6,8 @@ This session is part of [**Biodiversity Genomics Academy 2024**](https://thebgac
 
 [![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/thebgacademy/manual-curation)
 
+[YouTube Link](https://www.youtube.com/watch?v=cRIr_qS2gOU)
+
 
 ## Session Leader(s)
 
