@@ -24,6 +24,7 @@ cat << EOF
  
  Run PretextView it self with:              "../../PretextView &"
  Make sure to then open the browser through the port panel!
+ Once you get there, you'll need to maximise the PretextView window by the tab at the bottom.
 
  Access the Desktop via the ports tab! If it requests a password, it is "password".
 
